@@ -4,13 +4,20 @@
 		"email": "baptiste@pillot.fr"
 	},
 	"dependencies": {
+		"@itrocks/action-request": "latest",
 		"@itrocks/class-type": "latest",
 		"@itrocks/class-view": "latest",
+		"@itrocks/composition": "latest",
+		"@itrocks/decorator": "latest",
 		"@itrocks/form-controls": "latest",
+		"@itrocks/length": "latest",
+		"@itrocks/property-type": "latest",
 		"@itrocks/reflect": "latest",
 		"@itrocks/request-response": "latest",
 		"@itrocks/required": "latest",
+		"@itrocks/route": "latest",
 		"@itrocks/store": "latest",
+		"@itrocks/template": "latest",
 		"@itrocks/transformer": "latest"
 	},
 	"description": "File object with it.rocks transformers for form and data handling",
@@ -27,6 +34,8 @@
 		"LICENSE",
 		"README.md",
 		"cjs",
+		"fr-FR.csv",
+		"src/attachment.ts",
 		"!*.map"
 	],
 	"keywords": [
@@ -52,8 +61,8 @@
 		"url": "git+https://github.com/itrocks-ts/file.git"
 	},
 	"scripts": {
-		"build": "tsc",
-		"test": "npm run build && node --test test/*.test.mjs"
+		"build": "tsc && node -e \"require('node:fs').copyFileSync('src/attachments.html','cjs/attachments.html')\"",
+		"test": "npm run build && node test/attachments.test.mjs && node test/storage.test.mjs"
 	},
-	"version": "0.3.1"
+	"version": "0.3.2"
 }

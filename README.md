@@ -32,6 +32,48 @@ In practice you:
   properties,
 - and receive `File` instances populated from the incoming HTTP request.
 
+### Multiple attachments in an it.rocks application
+
+Use `@Attachments()` on an owned collection. The standard form supports selecting several files,
+keeping existing files and removing selected files. Each stored component inherits a required `name`,
+a `description` and binary `content` (up to 16,777,215 bytes) from `Attachment`.
+
+```ts
+import { Composite }   from '@itrocks/composition'
+import { Attachment }  from '@itrocks/file'
+import { Attachments } from '@itrocks/file'
+import { Store }       from '@itrocks/store'
+
+@Store()
+export class Document
+{
+
+	@Attachments()
+	attachments!: DocumentAttachment[]
+
+}
+
+@Store()
+export class DocumentAttachment extends Attachment
+{
+
+	@Composite()
+	document!: Document
+
+}
+```
+
+Register `Download` on the owner's route in `config.yaml` and apply the same access rules as for viewing that owner.
+
+```yaml
+routes:
+  /document: /app/document:Document
+  /document/download: '@itrocks/file:Download'
+```
+
+Links in the edit and detail views request the attachment through its owner. The action requires a signed-in user
+and a GET request. It returns only files in the requested decorated collection and forces a download.
+
 ### Minimal example
 
 ```ts

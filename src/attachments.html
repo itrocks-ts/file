@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>Attachments</title>
+</head>
+<body>
+<!--BEGIN-->
+<!--field-->{label}<!--end-->
+<div class="attachments">
+	<!--files-->
+	<div>
+		<a href="app://(url)" download>{name}</a> {description}
+		<!--remove?--><label><input name="{remove}.remove[]" type="checkbox" value="{id}"> Remove</label><!--end-->
+	</div>
+	<!--end-->
+	<!--field--><input id="{id}" name="{name}.files" type="file" multiple><!--end-->
+</div>
+<!--END-->
+</body>
+</html>

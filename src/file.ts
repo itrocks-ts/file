@@ -4,7 +4,11 @@ import { Representative } from '@itrocks/class-view'
 import { ReflectClass }   from '@itrocks/reflect'
 import { Required }       from '@itrocks/required'
 import { Store }          from '@itrocks/store'
+import { attachmentsOf }  from './attachments'
 
+export { Attachment }               from './attachment'
+export { Attachments }              from './attachments'
+export { Download }                 from './attachments'
 export { FileStorage }              from './storage'
 export { LocalFileStorage }         from './storage'
 export { fileStorage }              from './storage'
@@ -29,6 +33,7 @@ class ReflectClassHasFileProperty<T extends object> extends ReflectClass<T>
 	hasFileProperty()
 	{
 		for (const property of this.properties) {
+			if (attachmentsOf(this.type, property.name)) return true
 			const type = property.type.lead
 			if (isAnyType(type) && inherits(type, File)) {
 				return true
